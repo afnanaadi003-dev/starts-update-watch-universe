@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fame — Showbiz Stars, Film Updates, Podcasts & Celebrity Universe</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            fame: {
+              bg: '#0A0D14',
+              surface: '#121723',
+              elevated: '#1A2233',
+              border: '#242F47',
+              gold: '#F5C518',
+              goldHover: '#E0B20F',
+              blue: '#3B82F6',
+              blueDark: '#1D4ED8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle scrollbars & animations */
+    body {
+      background-color: #0A0D14;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0D14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #242F47;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(245, 197, 24, 0.18);
+    }
+    .blue-glow {
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.22);
+    }
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.15); }
+    }
+    .live-dot {
+      animation: pulse-live 1.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-fame-gold selection:text-black">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-fame-bg/95 backdrop-blur-md border-b border-fame-border">
+    <div class="max-w-[1800px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Left: Menu Toggle + Custom Fame SVG Logo -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="sidebarToggleBtn" aria-label="Toggle Navigation" class="p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-fame-elevated transition">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <a href="#home" onclick="app.navigate('home'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Custom SVG Logo: Gold (#F5C518) & Royal Blue (#3B82F6) Star-Play Emblem -->
+          <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#162038] to-[#0D1322] border border-fame-blue/40 shadow-lg group-hover:border-fame-gold/70 transition-all">
+            <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="fameBlueGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+                <linearGradient id="fameGoldGrad" x1="12" y1="8" x2="38" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FDE047"/>
+                  <stop offset="50%" stop-color="#F5C518"/>
+                  <stop offset="100%" stop-color="#D97706"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Royal Blue Cinema Shield / Aperture Ring -->
+              <rect x="4" y="6" width="40" height="36" rx="10" stroke="url(#fameBlueGrad)" stroke-width="3" fill="rgba(59,130,246,0.12)"/>
+              <!-- Film Sprocket Accents -->
+              <circle cx="9.5" cy="13" r="1.5" fill="#3B82F6"/>
+              <circle cx="9.5" cy="35" r="1.5" fill="#3B82F6"/>
+              <circle cx="38.5" cy="13" r="1.5" fill="#3B82F6"/>
+              <circle cx="38.5" cy="35" r="1.5" fill="#3B82F6"/>
+              <!-- Gold Starburst + Play Triangle Fusion -->
+              <path d="M24 10L27.3 18.2L36 19L29.4 24.8L31.4 33.4L24 28.8L16.6 33.4L18.6 24.8L12 19L20.7 18.2L24 10Z" fill="url(#fameGoldGrad)" opacity="0.32"/>
+              <path d="M19.5 16.5L32.5 24L19.5 31.5V16.5Z" fill="url(#fameGoldGrad)" stroke="#FFFBEB" stroke-width="1" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-white via-amber-100 to-fame-gold bg-clip-text text-transparent">Fame</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-fame-blue/20 text-fame-blue border border-fame-blue/30">UNIVERSE</span>
+            </div>
+            <span class="hidden sm:block text-[10px] text-slate-400 -mt-1 tracking-wide">5,000 Clips • 1,000 Channels</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Real-time Search Bar across 5,000 Videos & 1,000 Channels -->
+      <div class="flex-1 max-w-2xl mx-2">
+        <div class="relative flex items-center">
+          <div class="relative flex-1 flex items-center bg-fame-surface border border-fame-border focus-within:border-fame-blue rounded-l-2xl overflow-hidden transition">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 pl-4 pr-2.5 text-sm"></i>
+            <input
+              id="globalSearchInput"
+              type="text"
+              placeholder="Search 5,000 showbiz videos, 1,000 stars, podcasts, paparazzi..."
+              class="w-full bg-transparent py-2.5 pr-8 text-sm text-white placeholder-slate-400 focus:outline-none"
+            />
+            <button id="clearSearchBtn" onclick="app.clearSearch()" class="hidden absolute right-2.5 text-slate-400 hover:text-white p-1">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <button onclick="app.triggerSearch()" class="px-5 py-2.5 bg-fame-elevated hover:bg-fame-blue text-slate-200 hover:text-white border border-l-0 border-fame-border rounded-r-2xl text-sm font-medium transition flex items-center gap-2">
+            <i class="fa-solid fa-search"></i>
+            <span class="hidden md:inline">Search</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Studio Upload + Channel Directory + Watchlist -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="app.openUploadModal()" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-fame-gold to-amber-500 hover:from-amber-400 hover:to-fame-gold text-slate-950 font-bold text-xs sm:text-sm shadow-md transition transform active:scale-95">
+          <i class="fa-solid fa-video"></i>
+          <span class="hidden sm:inline">Upload Clip</span>
+        </button>
+
+        <button onclick="app.navigate('channels')" class="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-xl bg-fame-surface hover:bg-fame-elevated border border-fame-border text-slate-200 text-xs sm:text-sm font-semibold transition">
+          <i class="fa-solid fa-users-viewfinder text-fame-blue"></i>
+          <span>1,000 Channels</span>
+        </button>
+
+        <button onclick="app.navigate('watchlist')" class="relative p-2.5 rounded-xl bg-fame-surface hover:bg-fame-elevated border border-fame-border text-slate-300 hover:text-fame-gold transition" title="Saved Watchlist">
+          <i class="fa-solid fa-bookmark"></i>
+          <span id="watchlistBadge" class="absolute -top-1.5 -right-1.5 bg-fame-blue text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills Bar -->
+    <div id="categoryBar" class="border-t border-fame-border/60 bg-fame-bg/90">
+      <div class="max-w-[1800px] mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SHELL: SIDEBAR + CONTENT VIEWPORT -->
+  <div class="max-w-[1800px] mx-auto flex min-h-[calc(100vh-112px)]">
+    
+    <!-- Collapsible Left Navigation Drawer -->
+    <aside id="leftSidebar" class="hidden md:flex flex-col w-64 shrink-0 border-r border-fame-border bg-fame-bg/80 p-3 gap-1 sticky top-[112px] h-[calc(100vh-112px)] overflow-y-auto">
+      <div class="space-y-1">
+        <button onclick="app.navigate('home')" data-nav="home" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-fame-elevated text-fame-gold">
+          <i class="fa-solid fa-house w-5 text-center"></i>
+          <span>Home Feed (5,000)</span>
+        </button>
+        <button onclick="app.navigate('channels')" data-nav="channels" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-fame-surface hover:text-white transition">
+          <i class="fa-solid fa-star w-5 text-center text-fame-gold"></i>
+          <span>1,000 Star Channels</span>
+        </button>
+        <button onclick="app.navigate('trending')" data-nav="trending" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-fame-surface hover:text-white transition">
+          <i class="fa-solid fa-fire w-5 text-center text-orange-400"></i>
+          <span>Trending Showbiz</span>
+        </button>
+        <button onclick="app.navigate('ads')" data-nav="ads" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-fame-surface hover:text-white transition">
+          <i class="fa-solid fa-crown w-5 text-center text-fame-blue"></i>
+          <span>Brand Promos & Ads</span>
+        </button>
+        <button onclick="app.navigate('watchlist')" data-nav="watchlist" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-fame-surface hover:text-white transition">
+          <i class="fa-solid fa-bookmark w-5 text-center text-emerald-400"></i>
+          <span>Saved Watchlist</span>
+        </button>
+      </div>
+
+      <div class="my-3 border-t border-fame-border"></div>
+
+      <!-- Featured Icon Stars Quick Jump -->
+      <div class="px-2 mb-1 flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Featured Universe Icons</span>
+        <span class="text-[10px] text-fame-gold font-semibold">LIVE</span>
+      </div>
+      <div id="sidebarFeaturedStars" class="space-y-1">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="my-3 border-t border-fame-border"></div>
+
+      <!-- Subscribed Channels Counter -->
+      <div class="p-3 rounded-2xl bg-gradient-to-br from-fame-surface to-fame-elevated border border-fame-border">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-bold text-white">Your Subscriptions</span>
+          <span id="subCountPill" class="px-2 py-0.5 text-xs font-bold rounded-full bg-fame-blue text-white">0</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed mb-2.5">Follow any of the 1,000 celebrity, podcast & paparazzi channels.</p>
+        <button onclick="app.navigate('channels')" class="w-full py-2 rounded-xl bg-fame-bg hover:bg-fame-blue text-xs font-semibold text-slate-200 hover:text-white border border-fame-border transition">
+          Browse All 1,000 Channels
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="mainContent" class="flex-1 min-w-0 p-3 sm:p-6">
+      <!-- Dynamic Views Rendered Here -->
+    </main>
+  </div>
+
+  <!-- UPLOAD VIDEO STUDIO MODAL -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-fame-surface border border-fame-border rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 bg-fame-elevated border-b border-fame-border flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-fame-gold/20 text-fame-gold flex items-center justify-center">
+            <i class="fa-solid fa-clapperboard"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base text-white">Fame Creator & Studio Upload</h3>
+            <p class="text-xs text-slate-400">Publish new celebrity footage, podcasts, or brand promos</p>
+          </div>
+        </div>
+        <button onclick="app.closeUploadModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-fame-bg">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="uploadForm" onsubmit="app.handleUploadSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Video Headline / Title *</label>
+          <input id="upTitle" type="text" required placeholder="e.g. Exclusive: Katrina Kaif & Salman Khan Gala Red Carpet Entry!" class="w-full px-3.5 py-2.5 rounded-xl bg-fame-bg border border-fame-border text-sm text-white focus:border-fame-gold focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Channel (From 1,000 Roster)</label>
+            <select id="upChannel" class="w-full px-3.5 py-2.5 rounded-xl bg-fame-bg border border-fame-border text-sm text-white focus:border-fame-blue focus:outline-none">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Showbiz Category</label>
+            <select id="upCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-fame-bg border border-fame-border text-sm text-white focus:border-fame-blue focus:outline-none">
+              <option value="Showbiz Stars">Showbiz Stars</option>
+              <option value="Film Updates">Film Updates</option>
+              <option value="Star Podcasts">Star Podcasts</option>
+              <option value="Star Interviews">Star Interviews</option>
+              <option value="Paparazzi Clips">Paparazzi Clips</option>
+              <option value="Brand Promotions">Brand Promotions (Ad)</option>
+              <option value="Stars Universe">Stars Universe</option>
+              <option value="Red Carpet">Red Carpet</option>
+              <option value="Box Office">Box Office</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Featured Celebrity / Star</label>
+            <input id="upStar" type="text" placeholder="e.g. Leonardo DiCaprio, Mrunal Thakur..." class="w-full px-3.5 py-2.5 rounded-xl bg-fame-bg border border-fame-border text-sm text-white focus:border-fame-gold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Duration (MM:SS)</label>
+            <input id="upDuration" type="text" value="14:28" class="w-full px-3.5 py-2.5 rounded-xl bg-fame-bg border border-fame-border text-sm text-white focus:border-fame-gold focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-fame-bg border border-fame-border">
+          <div>
+            <p class="text-xs font-bold text-fame-gold flex items-center gap-1.5">
+              <i class="fa-solid fa-rectangle-ad"></i> Enable Brand Promotion & Pre-Roll Ad
+            </p>
+            <p class="text-[11px] text-slate-400">Monetize clip with sponsored luxury brand overlay</p>
+          </div>
+          <input id="upSponsored" type="checkbox" class="w-5 h-5 accent-fame-gold rounded cursor-pointer" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="app.closeUploadModal()" class="px-4 py-2.5 rounded-xl bg-fame-bg hover:bg-fame-elevated text-sm font-semibold text-slate-300 transition">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-fame-gold to-amber-500 text-slate-950 font-bold text-sm shadow-lg hover:brightness-110 transition">
+            Publish to Fame (5,001+)
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * FAME PLATFORM ENGINE
+     * Deterministic procedural generation of 1,000 verified showbiz channels & 5,000 videos,
+     * interactive HTML5 Canvas + Web Audio synthesized motion-graphics video player,
+     * pre-roll skippable brand commercials, and instant search/filtering.
+     */
+
+    const CATEGORIES = [
+      { id: 'All', label: 'All Universe', icon: 'fa-sparkles' },
+      { id: 'Showbiz Stars', label: 'Showbiz Stars', icon: 'fa-star' },
+      { id: 'Film Updates', label: 'Film Updates', icon: 'fa-film' },
+      { id: 'Star Podcasts', label: 'Star Podcasts', icon: 'fa-microphone-lines' },
+      { id: 'Star Interviews', label: 'Star Interviews', icon: 'fa-comments' },
+      { id: 'Paparazzi Clips', label: 'Paparazzi Clips', icon: 'fa-camera-retro' },
+      { id: 'Brand Promotions', label: 'Brand Promotions', icon: 'fa-crown' },
+      { id: 'Stars Universe', label: 'Stars Universe', icon: 'fa-globe' },
+      { id: 'Red Carpet', label: 'Red Carpet', icon: 'fa-award' },
+      { id: 'Box Office', label: 'Box Office', icon: 'fa-chart-line' }
+    ];
+
+    // Iconic global & South Asian cinema stars explicitly highlighted + extended roster
+    const FEATURED_STARS = [
+      { name: 'Katrina Kaif', tag: 'Global Cinema & Kay Beauty Icon', subs: '24.8M', color: '#F5C518', accent: '#EC4899' },
+      { name: 'Salman Khan', tag: 'Megastar • SKF Films Official', subs: '41.2M', color: '#3B82F6', accent: '#F5C518' },
+      { name: 'Leonardo DiCaprio', tag: 'Academy Winner • Appian Way', subs: '38.5M', color: '#F5C518', accent: '#3B82F6' },
+      { name: 'Kriti Sanon', tag: 'National Award Winner • Blue Butterfly', subs: '18.4M', color: '#8B5CF6', accent: '#F5C518' },
+      { name: 'Mrunal Thakur', tag: 'Pan-India Cinema & Couture', subs: '14.9M', color: '#F43F5E', accent: '#F5C518' },
+      { name: 'Jaya Ahsan', tag: 'Bengal & International Auteur Icon', subs: '9.6M', color: '#10B981', accent: '#F5C518' },
+      { name: 'Sushmita Sen', tag: 'Miss Universe • Aarya Chronicles', subs: '15.2M', color: '#F59E0B', accent: '#3B82F6' },
+      { name: 'Shilpa Shetty', tag: 'Wellness, Glamour & Super Dancer', subs: '21.7M', color: '#EC4899', accent: '#F5C518' },
+      { name: 'Sonam Bajwa', tag: 'Pollywood Queen & Talk Show Host', subs: '16.3M', color: '#6366F1', accent: '#F5C518' },
+      { name: 'Parno Mittra', tag: 'Tollywood Art-House & Lifestyle', subs: '6.4M', color: '#14B8A6', accent: '#F5C518' },
+      { name: 'Feroze Khan', tag: 'Blockbuster Drama & Action Star', subs: '12.8M', color: '#3B82F6', accent: '#EF4444' },
+      { name: 'Dur-e-Fishan', tag: 'Prime-Time Phenomenon & Muse', subs: '13.5M', color: '#A855F7', accent: '#F5C518' }
+    ];
+
+    const NETWORK_CHANNELS = [
+      { name: 'Fame Studios Official', tag: 'Flagship Entertainment & Premieres', subs: '52.4M', color: '#F5C518', accent: '#3B82F6' },
+      { name: 'Paparazzi Live 24x7', tag: 'Mumbai, Cannes, LA & Dhaka Airport Cam', subs: '29.1M', color: '#EF4444', accent: '#F5C518' },
+      { name: 'StarCast Podcast Network', tag: 'Unfiltered 2-Hour Celebrity Conversations', subs: '19.8M', color: '#3B82F6', accent: '#10B981' },
+      { name: 'CinemaScope Box Office', tag: 'Worldwide Collections & Trailer Breakdowns', subs: '17.2M', color: '#F59E0B', accent: '#6366F1' },
+      { name: 'Aurelia Luxury Brand TV', tag: 'Haute Couture, Watches & Star Endorsements', subs: '11.4M', color: '#D97706', accent: '#F8FAFC' },
+      { name: 'Red Carpet Chronicles', tag: 'Met Gala, Oscars, IIFA & Filmfare', subs: '22.6M', color: '#E11D48', accent: '#F5C518' }
+    ];
+
+    const LUXURY_BRANDS = [
+      { name: 'AURELIA HAUTE COUTURE', tagline: 'Paris • Mumbai • Milan — Autumn Star Collection', cta: 'Explore Collection', badge: 'LUXURY FASHION', color: '#F5C518' },
+      { name: 'CHRONOS ROYAL GENÈVE', tagline: 'Precision Tourbillon Worn by Cinema Legends', cta: 'Configure Timepiece', badge: 'SWISS HOROLOGY', color: '#3B82F6' },
+      { name: 'LUMIÈRE PARFUMS PARIS', tagline: 'Midnight Gold Elixir — The Scent of the Red Carpet', cta: 'Shop Fragrance', badge: 'FRAGRANCE AD', color: '#EC4899' },
+      { name: 'VELOCE GT ELECTRIC', tagline: '0–100 km/h in 2.4s — Official Gala Chauffeur Partner', cta: 'Book Test Drive', badge: 'AUTOMOTIVE', color: '#10B981' },
+      { name: 'KAY & CO. RADIANCE', tagline: 'Studio-Grade Botanical Glow for 4K Closeups', cta: 'Discover Shades', badge: 'BEAUTY CAMPAIGN', color: '#A855F7' }
+    ];
+
+    // Seeded PRNG for fast deterministic generation
+    function mulberry32(a) {
+      return function() {
+        var t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ t >>> 15, t | 1);
+        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    const PALETTES = [
+      ['#F5C518', '#1E3A8A'], ['#3B82F6', '#0F172A'], ['#EC4899', '#31102F'],
+      ['#10B981', '#064E3B'], ['#8B5CF6', '#1E1B4B'], ['#F97316', '#431407'],
+      ['#06B6D4', '#164E63'], ['#E11D48', '#4C0519'], ['#EAB308', '#1F2937']
+    ];
+
+    const FIRST_NAMES = [
+      'Aarav', 'Zara', 'Kabir', 'Ananya', 'Rohan', 'Meera', 'Vikram', 'Tara', 'Dev', 'Nadia',
+      'Siddharth', 'Alia', 'Ranbir', 'Deepika', 'Shahid', 'Kiara', 'Hrithik', 'Priyanka', 'Varun', 'Shraddha',
+      'Mahira', 'Fawad', 'Hania', 'Bilal', 'Sajal', 'Ahad', 'Wahaj', 'Yumna', 'Shakib', 'Chanchal',
+      'Nusraat', 'Siam', 'Tanjin', 'Mehazabien', 'Afran', 'Pori', 'Mimi', 'Subhashree', 'Prosenjit', 'Jisshu',
+      'Chris', 'Scarlett', 'Zendaya', 'Timothée', 'Margot', 'Cillian', 'Emily', 'Ryan', 'Ana', 'Pedro'
+    ];
+
+    const LAST_NAMES = [
+      'Kapoor', 'Malhotra', 'Khan', 'Sen', 'Roy', 'Chatterjee', 'Sharma', 'Verma', 'Roshan', 'Chopra',
+      'Ahmed', 'Chowdhury', 'Rahman', 'Ali', 'Siddiqui', 'Mirza', 'Bajwa', 'Gill', 'Shetty', 'Sanon',
+      'Thakur', 'Kaif', 'Ahsan', 'Mittra', 'DiCaprio', 'Evans', 'Stone', 'Gosling', 'Pascal', 'Studios'
+    ];
+
+    const CHANNEL_SUFFIXES = [
+      'Official', 'Vlogs & BTS', 'Cinema', 'Unfiltered', 'Studio', 'Live', 'Universe', 'Diaries', 'Archives', 'Productions'
+    ];
+
+    const TITLE_TEMPLATES = {
+      'Showbiz Stars': [
+        '{star} Exclusive: Inside Luxury Penthouse & Morning Routine',
+        'A Day in the Life of {star} on Set of Mega Blockbuster',
+        '{star} Reveals Secret Fitness & Glow Regimen Before Gala',
+        'Rare Backstage Moments: {star} Rehearsing for World Tour',
+        '{star} Celebrates Milestone Birthday with Industry Legends'
+      ],
+      'Film Updates': [
+        'MEGA UPDATE: {star} Signs ₹300 Cr Pan-India Action Thriller!',
+        'Official Teaser Breakdown: {star} Stuns in Dual-Role Avatar',
+        'Shooting Wrapped! {star} & Director Drop Emotional Set Video',
+        'Cannes & TIFF Lineup Announced — {star} Leads Global Premiere',
+        'First Look Poster Reveal: {star} Transforms for Period Epic'
+      ],
+      'Star Podcasts': [
+        'EP #{num}: {star} on Fame, Heartbreak, Box Office & Reinvention (Full Podcast)',
+        '{star} Unplugged: Untold Audition Stories & Cinema Secrets | StarCast',
+        'Late Night with {star}: Deep Dive into Acting Craft & Stardom',
+        '{star} Answers 50 Fan Questions Without Any Filter | Podcast Special',
+        'Behind the Glamour: {star} Opens Up on Mental Strength & Legacy'
+      ],
+      'Star Interviews': [
+        '{star} Rapid Fire Round! Who Gets Called at 3 AM? | Press Junket',
+        '{star} Reacts to Iconic Throwback Scenes & Co-Star Chemistry',
+        'Exclusive Premiere Chat: {star} Talks Climax Stunts & Soundtrack',
+        '{star} & Co-Star Play Truth or Dare on Red Carpet Live',
+        'Candid Press Conference: {star} Addresses Rumors with Wit'
+      ],
+      'Paparazzi Clips': [
+        'SPOTTED: {star} Arrives at Mumbai Airport in Stunning All-Black Look',
+        'Paparazzi Frenzy! {star} Greets Fans Outside Bandra Fine-Dining',
+        '{star} Steps Out of Vanity Van in Designer Couture — Camera Flash!',
+        'Late Night Studio Exit: {star} Waves to Photographers Before Flight',
+        'Gym to Gala: {star} Spotted at Dharma & YRF Office Meeting'
+      ],
+      'Brand Promotions': [
+        '{brand} x {star}: Official 4K Luxury Campaign Film (Director’s Cut)',
+        'Behind the Shoot: {star} Stuns as Global Ambassador for {brand}',
+        '{brand} Presents {star} — Timeless Elegance Redefined [Sponsored]',
+        'Exclusive Commercial: {star} Unveils Limited Edition {brand} Drop',
+        '{star} on Why {brand} is a Red Carpet Essential | Brand Story'
+      ],
+      'Stars Universe': [
+        'STARS UNIVERSE: When {star} Met Global Cinema Icons Under One Roof',
+        'Evolution of {star}: 15 Years of Blockbusters & Fashion Moments',
+        '{star} Fan Conclave 2026 — Full Stage Entry & Electric Crowd',
+        'Top 10 Unforgettable {star} Red Carpet & Award Show Entries',
+        'Inside the Inner Circle: {star} & Friends Vacation Diaries'
+      ],
+      'Red Carpet': [
+        'ROYAL ENTRY: {star} Stops Traffic at International Film Festival',
+        'Met & Filmfare Glamour: {star} Custom Gown Breakdown in 4K',
+        '{star} Poses with Legendary Cast on Golden Carpet Premiere',
+        'Best Dressed of the Night? {star} Steals the Spotlight!',
+        'Backstage Glam Cam: Getting Ready with {star} for Awards Night'
+      ],
+      'Box Office': [
+        'BOX OFFICE TSUNAMI: {star} Starrer Crosses ₹500 Cr Worldwide!',
+        'Day 1 Occupancy Report: {star} Shatters Morning Show Records',
+        'Trade Analysis: Why {star}’s New Film is Dominating Global Screens',
+        'Weekend Verdict: {star} Delivers Career-Highest Overseas Opening',
+        'Advance Booking Report: 1.2 Million Tickets Sold for {star}!'
+      ]
+    };
+
+    class FameDatabase {
+      constructor() {
+        this.channels = [];
+        this.videos = [];
+        this.channelMap = new Map();
+        this.videoMap = new Map();
+        this.generateAll();
+      }
+
+      generateAll() {
+        const rand = mulberry32(20261210);
+
+        // 1. Build 1,000 Channels (First 18 are featured icons & flagship networks, remaining 982 procedurally generated)
+        let chId = 1;
+
+        FEATURED_STARS.forEach((s) => {
+          const ch = {
+            id: `ch_${chId++}`,
+            name: s.name,
+            handle: '@' + s.name.toLowerCase().replace(/[^a-z0-9]/g, ''),
+            tagline: s.tag,
+            subscribersText: s.subs,
+            subscribersNum: parseFloat(s.subs) * 1000000,
+            verified: true,
+            featured: true,
+            primaryColor: s.color,
+            secondaryColor: s.accent,
+            initials: s.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+            categoryFocus: 'Showbiz Stars',
+            videoCount: 0
+          };
+          this.channels.push(ch);
+          this.channelMap.set(ch.id, ch);
+        });
+
+        NETWORK_CHANNELS.forEach((n) => {
+          const ch = {
+            id: `ch_${chId++}`,
+            name: n.name,
+            handle: '@' + n.name.toLowerCase().replace(/[^a-z0-9]/g, ''),
+            tagline: n.tag,
+            subscribersText: n.subs,
+            subscribersNum: parseFloat(n.subs) * 1000000,
+            verified: true,
+            featured: true,
+            primaryColor: n.color,
+            secondaryColor: n.accent,
+            initials: n.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(),
+            categoryFocus: 'Film Updates',
+            videoCount: 0
+          };
+          this.channels.push(ch);
+          this.channelMap.set(ch.id, ch);
+        });
+
+        const catKeys = CATEGORIES.slice(1).map(c => c.id);
+
+        while (this.channels.length < 1000) {
+          const fn = FIRST_NAMES[Math.floor(rand() * FIRST_NAMES.length)];
+          const ln = LAST_NAMES[Math.floor(rand() * LAST_NAMES.length)];
+          const suf = CHANNEL_SUFFIXES[Math.floor(rand() * CHANNEL_SUFFIXES.length)];
+          const name = `${fn} ${ln} ${suf}`;
+          const palette = PALETTES[Math.floor(rand() * PALETTES.length)];
+          const subsM = (rand() * 14 + 0.12).toFixed(1);
+          const catFocus = catKeys[Math.floor(rand() * catKeys.length)];
+
+          const ch = {
+            id: `ch_${chId++}`,
+            name,
+            handle: `@${fn.toLowerCase()}${ln.toLowerCase()}${chId}`,
+            tagline: `Official ${catFocus} & Celebrity Entertainment Hub`,
+            subscribersText: subsM >= 1 ? `${subsM}M` : `${Math.round(subsM * 950)}K`,
+            subscribersNum: Math.round(parseFloat(subsM) * 1000000),
+            verified: rand() > 0.15,
+            featured: false,
+            primaryColor: palette[0],
+            secondaryColor: palette[1],
+            initials: `${fn[0]}${ln[0]}`.toUpperCase(),
+            categoryFocus: catFocus,
+            videoCount: 0
+          };
+          this.channels.push(ch);
+          this.channelMap.set(ch.id, ch);
+        }
+
+        // 2. Build 5,000 Videos distributed across all 1,000 channels
+        const timeLabels = [
+          '14 minutes ago', '48 minutes ago', '2 hours ago', '5 hours ago', '11 hours ago',
+          '1 day ago', '2 days ago', '4 days ago', '1 week ago', '2 weeks ago', '1 month ago'
+        ];
+
+        for (let i = 1; i <= 5000; i++) {
+          // Ensure every one of the 1,000 channels gets at least 4-5 videos, with extra weight to featured stars
+          let channel;
+          if (i <= 1000) {
+            channel = this.channels[i - 1];
+          } else if (i % 4 === 0) {
+            channel = this.channels[Math.floor(rand() * 18)]; // Boost featured icons
+          } else {
+            channel = this.channels[Math.floor(rand() * this.channels.length)];
+          }
+
+          const category = (i % 7 === 0)
+            ? 'Brand Promotions'
+            : (i % 3 === 0 ? channel.categoryFocus : catKeys[Math.floor(rand() * catKeys.length)]);
+
+          const starObj = FEATURED_STARS[Math.floor(rand() * FEATURED_STARS.length)];
+          const featuredStar = (channel.id.replace('ch_', '') <= 12) ? channel.name : starObj.name;
+          const brandObj = LUXURY_BRANDS[Math.floor(rand() * LUXURY_BRANDS.length)];
+
+          const templates = TITLE_TEMPLATES[category] || TITLE_TEMPLATES['Showbiz Stars'];
+          const rawTemplate = templates[Math.floor(rand() * templates.length)];
+          const title = rawTemplate
+            .replace('{star}', featuredStar)
+            .replace('{brand}', brandObj.name)
+            .replace('{num}', String(100 + (i % 350)));
+
+          // Realistic duration based on category
+          let mins, secs;
+          if (category === 'Star Podcasts') {
+            mins = 42 + Math.floor(rand() * 75);
+          } else if (category === 'Paparazzi Clips') {
+            mins = 1 + Math.floor(rand() * 5);
+          } else if (category === 'Brand Promotions') {
+            mins = 1 + Math.floor(rand() * 3);
+          } else {
+            mins = 6 + Math.floor(rand() * 24);
+          }
+          secs = String(Math.floor(rand() * 60)).padStart(2, '0');
+
+          const viewsNum = Math.floor((rand() * rand() * 18000000) + 12500);
+          const isSponsored = category === 'Brand Promotions' || rand() < 0.22;
+          const isTrending = viewsNum > 4500000 || i <= 24;
+
+          const video = {
+            id: `vid_${i}`,
+            numericId: i,
+            title,
+            channelId: channel.id,
+            channelName: channel.name,
+            channelVerified: channel.verified,
+            channelInitials: channel.initials,
+            channelColor: channel.primaryColor,
+            category,
+            featuredStar,
+            brand: brandObj,
+            isSponsored,
+            isTrending,
+            duration: `${mins}:${secs}`,
+            durationSeconds: mins * 60 + parseInt(secs, 10),
+            viewsNum,
+            viewsText: this.formatViews(viewsNum),
+            likesNum: Math.floor(viewsNum * (0.04 + rand() * 0.04)),
+            uploadedAt: timeLabels[Math.floor(rand() * timeLabels.length)],
+            palette: PALETTES[Math.floor(rand() * PALETTES.length)],
+            seed: Math.floor(rand() * 999999)
+          };
+
+          channel.videoCount++;
+          this.videos.push(video);
+          this.videoMap.set(video.id, video);
+        }
+      }
+
+      formatViews(n) {
+        if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M views';
+        if (n >= 1000) return Math.round(n / 1000) + 'K views';
+        return n + ' views';
+      }
+    }
+
+    /**
+     * SYNTHESIZED CINEMATIC MOTION-GRAPHICS PLAYER
+     * Renders dynamic, category-aware 60fps canvas footage + Web Audio ambient studio pulse
+     * plus a 5-second skippable luxury brand pre-roll ad.
+     */
+    class FameCanvasPlayer {
+      constructor() {
+        this.canvas = null;
+        this.ctx = null;
+        this.video = null;
+        this.isPlaying = false;
+        this.isAdPlaying = false;
+        this.adSecondsLeft = 5;
+        this.adTimerInterval = null;
+        this.currentTime = 0;
+        this.playbackRate = 1;
+        this.captionsEnabled = true;
+        this.isMuted = true;
+        this.rafId = null;
+        this.lastTick = 0;
+        this.audioCtx = null;
+        this.flashAlpha = 0;
+      }
+
+      mount(canvasEl, videoObj) {
+        this.destroy();
+        this.canvas = canvasEl;
+        this.ctx = canvasEl.getContext('2d');
+        this.video = videoObj;
+        this.currentTime = 0;
+        this.isPlaying = true;
+
+        // Trigger pre-roll brand ad on sponsored or every alternate video
+        this.isAdPlaying = Boolean(videoObj.isSponsored || videoObj.numericId % 2 === 1);
+        this.adSecondsLeft = 5;
+
+        if (this.isAdPlaying) {
+          this.startAdCountdown();
+        }
+
+        this.lastTick = performance.now();
+        this.loop(this.lastTick);
+        this.syncPlayerUI();
+      }
+
+      startAdCountdown() {
+        clearInterval(this.adTimerInterval);
+        this.adTimerInterval = setInterval(() => {
+          if (!this.isPlaying || !this.isAdPlaying) return;
+          this.adSecondsLeft--;
+          if (this.adSecondsLeft <= 0) {
+            this.skipAd();
+          } else {
+            this.syncPlayerUI();
+          }
+        }, 1000);
+      }
+
+      skipAd() {
+        clearInterval(this.adTimerInterval);
+        this.isAdPlaying = false;
+        this.adSecondsLeft = 0;
+        this.playChime(520);
+        this.syncPlayerUI();
+      }
+
+      togglePlay() {
+        this.isPlaying = !this.isPlaying;
+        if (this.isPlaying) {
+          this.lastTick = performance.now();
+          this.playChime(440);
+        }
+        this.syncPlayerUI();
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        if (!this.isMuted) {
+          this.playChime(660);
+        }
+        this.syncPlayerUI();
+      }
+
+      cycleSpeed() {
+        const speeds = [1, 1.25, 1.5, 2];
+        const idx = speeds.indexOf(this.playbackRate);
+        this.playbackRate = speeds[(idx + 1) % speeds.length];
+        this.syncPlayerUI();
+      }
+
+      toggleCaptions() {
+        this.captionsEnabled = !this.captionsEnabled;
+        this.syncPlayerUI();
+      }
+
+      seek(percent) {
+        if (this.isAdPlaying) return;
+        this.currentTime = Math.max(0, Math.min(this.video.durationSeconds, percent * this.video.durationSeconds));
+        this.syncPlayerUI();
+      }
+
+      playChime(freq = 520) {
+        if (this.isMuted) return;
+        try {
+          if (!this.audioCtx) {
+            this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          const osc = this.audioCtx.createOscillator();
+          const gain = this.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, this.audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.05, this.audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, this.audioCtx.currentTime + 0.18);
+          osc.connect(gain);
+          gain.connect(this.audioCtx.destination);
+          osc.start();
+          osc.stop(this.audioCtx.currentTime + 0.18);
+        } catch (e) {}
+      }
+
+      syncPlayerUI() {
+        const playBtn = document.getElementById('playerPlayIcon');
+        const muteBtn = document.getElementById('playerMuteIcon');
+        const speedBtn = document.getElementById('playerSpeedBtn');
+        const ccBtn = document.getElementById('playerCcBtn');
+        const adOverlay = document.getElementById('preRollAdOverlay');
+        const adCountdownText = document.getElementById('adCountdownText');
+        const timeLabel = document.getElementById('playerTimeLabel');
+        const progressFill = document.getElementById('playerProgressFill');
+
+        if (playBtn) {
+          playBtn.className = this.isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+        }
+        if (muteBtn) {
+          muteBtn.className = this.isMuted ? 'fa-solid fa-volume-xmark text-rose-400' : 'fa-solid fa-volume-high text-fame-gold';
+        }
+        if (speedBtn) {
+          speedBtn.textContent = `${this.playbackRate}x`;
+        }
+        if (ccBtn) {
+          ccBtn.className = this.captionsEnabled
+            ? 'px-2 py-1 rounded bg-fame-gold text-black text-xs font-extrabold'
+            : 'px-2 py-1 rounded bg-white/10 text-slate-300 text-xs font-bold hover:bg-white/20';
+        }
+        if (adOverlay) {
+          if (this.isAdPlaying) {
+            adOverlay.classList.remove('hidden');
+            if (adCountdownText) adCountdownText.textContent = `Ad ends in ${this.adSecondsLeft}s`;
+          } else {
+            adOverlay.classList.add('hidden');
+          }
+        }
+        if (timeLabel && this.video) {
+          const curM = Math.floor(this.currentTime / 60);
+          const curS = String(Math.floor(this.currentTime % 60)).padStart(2, '0');
+          timeLabel.textContent = `${curM}:${curS} / ${this.video.duration}`;
+        }
+        if (progressFill && this.video) {
+          const pct = this.isAdPlaying
+            ? ((5 - this.adSecondsLeft) / 5) * 100
+            : (this.currentTime / Math.max(1, this.video.durationSeconds)) * 100;
+          progressFill.style.width = `${Math.min(100, pct)}%`;
+          progressFill.style.backgroundColor = this.isAdPlaying ? '#F5C518' : '#3B82F6';
+        }
+      }
+
+      loop(now) {
+        if (!this.canvas || !this.ctx || !this.video) return;
+        const dt = (now - this.lastTick) / 1000;
+        this.lastTick = now;
+
+        if (this.isPlaying && !this.isAdPlaying) {
+          this.currentTime += dt * this.playbackRate;
+          if (this.currentTime >= this.video.durationSeconds) {
+            this.currentTime = 0;
+          }
+          if (Math.floor(this.currentTime * 4) !== Math.floor((this.currentTime - dt * this.playbackRate) * 4)) {
+            this.syncPlayerUI();
+          }
+        }
+
+        this.renderFrame(now / 1000);
+        this.rafId = requestAnimationFrame((t) => this.loop(t));
+      }
+
+      renderFrame(t) {
+        const ctx = this.ctx;
+        const w = this.canvas.width;
+        const h = this.canvas.height;
+        const v = this.video;
+
+        // Clear & draw rich studio gradient backdrop
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        if (this.isAdPlaying) {
+          grad.addColorStop(0, '#1C1405');
+          grad.addColorStop(0.5, '#0F172A');
+          grad.addColorStop(1, '#271C06');
+        } else {
+          grad.addColorStop(0, v.palette[1]);
+          grad.addColorStop(0.55, '#0B0F1A');
+          grad.addColorStop(1, '#111827');
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ambient moving spotlight beams
+        for (let i = 0; i < 3; i++) {
+          const beamX = w * (0.2 + i * 0.3) + Math.sin(t * (0.8 + i * 0.25) + i) * 140;
+          const beamGrad = ctx.createRadialGradient(beamX, h * 0.35, 10, beamX, h * 0.35, w * 0.38);
+          beamGrad.addColorStop(0, this.isAdPlaying ? 'rgba(245, 197, 24, 0.24)' : 'rgba(59, 130, 246, 0.20)');
+          beamGrad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = beamGrad;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        // Category-specific visualizers
+        if (this.isAdPlaying) {
+          // Luxury Brand Commercial Motion Graphics
+          ctx.save();
+          ctx.strokeStyle = 'rgba(245, 197, 24, 0.35)';
+          ctx.lineWidth = 2;
+          const ringR = 95 + Math.sin(t * 3) * 10;
+          ctx.beginPath();
+          ctx.arc(w / 2, h * 0.42, ringR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#F5C518';
+          ctx.font = '700 14px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`★ ${v.brand.badge} • OFFICIAL PARTNER ★`, w / 2, h * 0.24);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(v.brand.name, w / 2, h * 0.42);
+
+          ctx.fillStyle = '#CBD5E1';
+          ctx.font = '500 16px Inter, sans-serif';
+          ctx.fillText(v.brand.tagline, w / 2, h * 0.50);
+
+          ctx.fillStyle = '#F5C518';
+          ctx.font = '600 14px Inter, sans-serif';
+          ctx.fillText(`Featuring ${v.featuredStar}`, w / 2, h * 0.58);
+          ctx.restore();
+        } else if (v.category === 'Paparazzi Clips') {
+          // Paparazzi Camera Viewfinder + Random Camera Flashes
+          if (this.isPlaying && Math.random() < 0.045) {
+            this.flashAlpha = 0.72;
+          }
+          if (this.flashAlpha > 0.01) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${this.flashAlpha})`;
+            ctx.fillRect(0, 0, w, h);
+            this.flashAlpha *= 0.84;
+          }
+
+          // Viewfinder brackets
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 3;
+          const pad = 34;
+          const len = 36;
+          // Top-left
+          ctx.beginPath(); ctx.moveTo(pad, pad + len); ctx.lineTo(pad, pad); ctx.lineTo(pad + len, pad); ctx.stroke();
+          // Top-right
+          ctx.beginPath(); ctx.moveTo(w - pad - len, pad); ctx.lineTo(w - pad, pad); ctx.lineTo(w - pad, pad + len); ctx.stroke();
+          // Bottom-left
+          ctx.beginPath(); ctx.moveTo(pad, h - pad - len); ctx.lineTo(pad, h - pad); ctx.lineTo(pad + len, h - pad); ctx.stroke();
+          // Bottom-right
+          ctx.beginPath(); ctx.moveTo(w - pad - len, h - pad); ctx.lineTo(w - pad, h - pad); ctx.lineTo(w - pad, h - pad - len); ctx.stroke();
+
+          // REC indicator
+          ctx.fillStyle = '#EF4444';
+          ctx.beginPath();
+          ctx.arc(pad + 22, pad + 26, 7, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '700 14px monospace';
+          ctx.textAlign = 'left';
+          ctx.fillText(`REC • PAPARAZZI CAM 4K • ISO 1600 • ${v.featuredStar.toUpperCase()}`, pad + 38, pad + 31);
+        } else if (v.category === 'Star Podcasts') {
+          // Dual-Host Studio Waveform Visualizer
+          const bars = 48;
+          const barW = 8;
+          const gap = 6;
+          const startX = (w - (bars * (barW + gap))) / 2;
+          for (let i = 0; i < bars; i++) {
+            const amp = this.isPlaying
+              ? (Math.abs(Math.sin(t * 5 + i * 0.45)) * 65 + Math.abs(Math.cos(t * 3.2 - i * 0.3)) * 45 + 12)
+              : 14;
+            ctx.fillStyle = i % 2 === 0 ? '#F5C518' : '#3B82F6';
+            ctx.beginPath();
+            ctx.roundRect(startX + i * (barW + gap), h * 0.48 - amp / 2, barW, amp, 4);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#94A3B8';
+          ctx.font = '700 13px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('STARCAST DOLBY ATMOS STUDIO • UNCUT EPISODE', w / 2, h * 0.25);
+        } else {
+          // Cinematic Film Reel / Star Spotlight Rings
+          ctx.save();
+          ctx.translate(w / 2, h * 0.42);
+          ctx.rotate(this.isPlaying ? t * 0.4 : 0);
+          ctx.strokeStyle = 'rgba(245, 197, 24, 0.28)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([12, 10]);
+          ctx.beginPath();
+          ctx.arc(0, 0, 118, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Center Star Emblem Card (when not in Ad mode)
+        if (!this.isAdPlaying) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.78)';
+          ctx.strokeStyle = 'rgba(245, 197, 24, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(w / 2 - 190, h * 0.29, 380, 118, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#F5C518';
+          ctx.font = '800 12px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`★ FAME EXCLUSIVE • ${v.category.toUpperCase()} ★`, w / 2, h * 0.29 + 30);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(v.featuredStar, w / 2, h * 0.29 + 66);
+
+          ctx.fillStyle = '#93C5FD';
+          ctx.font = '600 13px Inter, sans-serif';
+          ctx.fillText(`${v.channelName} • ${v.viewsText}`, w / 2, h * 0.29 + 94);
+          ctx.restore();
+        }
+
+        // Dynamic Lower-Thirds News / Showbiz Ticker & Subtitles
+        if (!this.isAdPlaying && this.captionsEnabled) {
+          const captions = [
+            `"We wanted to bring something truly unforgettable to audiences worldwide." — ${v.featuredStar}`,
+            `BREAKING SHOWBIZ: ${v.title}`,
+            `Streaming exclusively in 4K Ultra HD on Fame Universe (${v.channelName})`
+          ];
+          const activeCaption = captions[Math.floor(this.currentTime / 5) % captions.length];
+
+          ctx.fillStyle = 'rgba(10, 13, 20, 0.86)';
+          ctx.beginPath();
+          ctx.roundRect(w * 0.1, h - 96, w * 0.8, 44, 12);
+          ctx.fill();
+
+          ctx.fillStyle = '#F8FAFC';
+          ctx.font = '600 14px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(activeCaption.slice(0, 88), w / 2, h - 69);
+        }
+      }
+
+      destroy() {
+        cancelAnimationFrame(this.rafId);
+        clearInterval(this.adTimerInterval);
+        this.isPlaying = false;
+      }
+    }
+
+    /**
+     * MAIN FAME APPLICATION CONTROLLER
+     */
+    class FameApp {
+      constructor() {
+        this.db = new FameDatabase();
+        this.player = new FameCanvasPlayer();
+
+        // App State
+        this.view = 'home'; // 'home' | 'watch' | 'channels' | 'channelDetail' | 'trending' | 'ads' | 'watchlist'
+        this.selectedCategory = 'All';
+        this.searchQuery = '';
+        this.currentPage = 1;
+        this.pageSize = 24;
+        this.channelPage = 1;
+        this.channelsPerPage = 30;
+        this.channelFilter = 'all';
+
+        this.activeVideoId = null;
+        this.activeChannelId = null;
+        this.theaterMode = false;
+
+        this.subscribedChannels = new Set(['ch_1', 'ch_2', 'ch_3', 'ch_13']);
+        this.watchlist = new Set(['vid_1', 'vid_2', 'vid_3']);
+        this.likedVideos = new Set();
+        this.commentsMap = new Map();
+
+        this.init();
+      }
+
+      init() {
+        this.renderCategoryPills();
+        this.renderSidebarStars();
+        this.populateUploadChannels();
+        this.bindGlobalEvents();
+        this.updateBadges();
+        this.render();
+      }
+
+      bindGlobalEvents() {
+        const searchInput = document.getElementById('globalSearchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        let debounceTimer;
+
+        searchInput.addEventListener('input', (e) => {
+          clearTimeout(debounceTimer);
+          const val = e.target.value;
+          clearBtn.classList.toggle('hidden', !val);
+          debounceTimer = setTimeout(() => {
+            this.searchQuery = val.trim().toLowerCase();
+            this.currentPage = 1;
+            this.channelPage = 1;
+            if (this.view === 'watch') this.view = 'home';
+            this.render();
+          }, 180);
+        });
+
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            this.triggerSearch();
+          }
+        });
+
+        document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+          const sb = document.getElementById('leftSidebar');
+          sb.classList.toggle('hidden');
+          sb.classList.toggle('flex');
+        });
+      }
+
+      triggerSearch() {
+        const val = document.getElementById('globalSearchInput').value.trim().toLowerCase();
+        this.searchQuery = val;
+        this.currentPage = 1;
+        if (this.view === 'watch') this.view = 'home';
+        this.render();
+      }
+
+      clearSearch() {
+        const input = document.getElementById('globalSearchInput');
+        input.value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        this.searchQuery = '';
+        this.currentPage = 1;
+        this.render();
+      }
+
+      selectCategory(catId) {
+        this.selectedCategory = catId;
+        this.currentPage = 1;
+        if (this.view === 'watch' || this.view === 'channels' || this.view === 'channelDetail') {
+          this.view = 'home';
+        }
+        this.renderCategoryPills();
+        this.render();
+      }
+
+      navigate(viewName, id = null) {
+        if (this.view === 'watch' && viewName !== 'watch') {
+          this.player.destroy();
+        }
+        this.view = viewName;
+        if (viewName === 'watch') this.activeVideoId = id;
+        if (viewName === 'channelDetail') this.activeChannelId = id;
+        this.currentPage = 1;
+        this.updateNavHighlight();
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      updateNavHighlight() {
+        document.querySelectorAll('.nav-item').forEach((btn) => {
+          const isMatch = btn.dataset.nav === this.view;
+          btn.className = isMatch
+            ? 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-fame-elevated text-fame-gold'
+            : 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-fame-surface hover:text-white transition';
+        });
+      }
+
+      renderCategoryPills() {
+        const container = document.querySelector('#categoryBar > div');
+        container.innerHTML = CATEGORIES.map((cat) => {
+          const active = this.selectedCategory === cat.id;
+          return `
+            <button
+              onclick="app.selectCategory('${cat.id}')"
+              class="shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition border ${
+                active
+                  ? 'bg-fame-gold text-slate-950 border-fame-gold shadow-md'
+                  : 'bg-fame-surface hover:bg-fame-elevated text-slate-300 border-fame-border'
+              }"
+            >
+              <i class="fa-solid ${cat.icon}"></i>
+              <span>${cat.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      renderSidebarStars() {
+        const container = document.getElementById('sidebarFeaturedStars');
+        container.innerHTML = this.db.channels.slice(0, 12).map((ch) => `
+          <button onclick="app.navigate('channelDetail', '${ch.id}')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-fame-surface transition text-left group">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold text-slate-950 shrink-0" style="background: linear-gradient(135deg, ${ch.primaryColor}, ${ch.secondaryColor})">
+                ${ch.initials}
+              </div>
+              <span class="text-xs font-medium text-slate-300 group-hover:text-white truncate">${ch.name}</span>
+            </div>
+            <i class="fa-solid fa-circle-check text-[11px] text-fame-blue shrink-0"></i>
+          </button>
+        `).join('');
+      }
+
+      populateUploadChannels() {
+        const sel = document.getElementById('upChannel');
+        sel.innerHTML = this.db.channels.slice(0, 60).map((ch) =>
+          `<option value="${ch.id}">${ch.name} (${ch.subscribersText})</option>`
+        ).join('');
+      }
+
+      getFilteredVideos() {
+        let list = this.db.videos;
+
+        if (this.view === 'trending') {
+          list = list.filter((v) => v.isTrending);
+        } else if (this.view === 'ads') {
+          list = list.filter((v) => v.isSponsored || v.category === 'Brand Promotions');
+        } else if (this.view === 'watchlist') {
+          list = list.filter((v) => this.watchlist.has(v.id));
+        }
+
+        if (this.selectedCategory !== 'All' && this.view !== 'ads') {
+          list = list.filter((v) => v.category === this.selectedCategory);
+        }
+
+        if (this.searchQuery) {
+          const q = this.searchQuery;
+          list = list.filter((v) =>
+            v.title.toLowerCase().includes(q) ||
+            v.channelName.toLowerCase().includes(q) ||
+            v.featuredStar.toLowerCase().includes(q) ||
+            v.category.toLowerCase().includes(q)
+          );
+        }
+
+        return list;
+      }
+
+      render() {
+        const main = document.getElementById('mainContent');
+        if (this.view === 'watch') {
+          this.renderWatchView(main);
+        } else if (this.view === 'channels') {
+          this.renderChannelsDirectory(main);
+        } else if (this.view === 'channelDetail') {
+          this.renderChannelDetail(main);
+        } else {
+          this.renderVideoGridView(main);
+        }
+      }
+
+      renderVideoGridView(container) {
+        const filtered = this.getFilteredVideos();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / this.pageSize));
+        if (this.currentPage > totalPages) this.currentPage = totalPages;
+
+        const start = (this.currentPage - 1) * this.pageSize;
+        const pageItems = filtered.slice(start, start + this.pageSize);
+
+        // Hero Spotlight Banner on Home page 1 without search
+        const showHero = this.view === 'home' && this.selectedCategory === 'All' && !this.searchQuery && this.currentPage === 1;
+
+        let html = '';
+
+        if (showHero) {
+          html += `
+            <section class="mb-6 rounded-3xl overflow-hidden border border-fame-border bg-gradient-to-r from-[#11192E] via-[#17233E] to-[#1E1B11] p-5 sm:p-7 relative gold-glow">
+              <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="max-w-2xl space-y-3">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fame-gold/15 border border-fame-gold/30 text-fame-gold text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-fame-gold live-dot"></span>
+                    <span>FAME SHOWBIZ UNIVERSE • ${this.db.videos.length.toLocaleString()} VIDEOS • ${this.db.channels.length.toLocaleString()} CHANNELS</span>
+                  </div>
+                  <h1 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
+                    Every Premiere, Star Podcast, Paparazzi Flash & <span class="text-fame-gold">Cinema Universe</span> in One Stream.
+                  </h1>
+                  <p class="text-sm text-slate-300 leading-relaxed">
+                    Explore exclusive footage from Katrina Kaif, Salman Khan, Leonardo DiCaprio, Kriti Sanon, Mrunal Thakur, Jaya Ahsan, Sushmita Sen, Shilpa Shetty, Sonam Bajwa, Parno Mittra, Feroze Khan, Dur-e-Fishan & 988+ verified channels.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button onclick="app.navigate('watch', 'vid_1')" class="px-5 py-2.5 rounded-xl bg-fame-gold hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg transition">
+                      <i class="fa-solid fa-play"></i> Watch Featured Premiere
+                    </button>
+                    <button onclick="app.navigate('channels')" class="px-5 py-2.5 rounded-xl bg-fame-blue/20 hover:bg-fame-blue text-white border border-fame-blue/40 font-bold text-sm flex items-center gap-2 transition">
+                      <i class="fa-solid fa-users"></i> Explore 1,000 Channels
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick Star Avatars Strip -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-3 gap-2.5 shrink-0">
+                  ${this.db.channels.slice(0, 6).map((ch) => `
+                    <button onclick="app.navigate('channelDetail', '${ch.id}')" class="p-2.5 rounded-2xl bg-fame-bg/80 hover:bg-fame-elevated border border-fame-border flex flex-col items-center text-center transition group">
+                      <div class="w-11 h-11 rounded-full flex items-center justify-center font-extrabold text-sm text-slate-950 mb-1.5 shadow" style="background: linear-gradient(135deg, ${ch.primaryColor}, ${ch.secondaryColor})">
+                        ${ch.initials}
+                      </div>
+                      <span class="text-[11px] font-bold text-slate-200 group-hover:text-fame-gold truncate w-20">${ch.name.split(' ')[0]}</span>
+                      <span class="text-[10px] text-slate-400">${ch.subscribersText}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        // Section Header + Stats + Quick Page Jumper
+        const viewTitles = {
+          home: this.selectedCategory === 'All' ? 'All Showbiz & Cinema Videos' : this.selectedCategory,
+          trending: 'Trending Across Stars Universe',
+          ads: 'Sponsored Brand Promotions & Luxury Campaigns',
+          watchlist: 'Your Saved Showbiz Watchlist'
+        };
+
+        html += `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-display font-bold text-lg sm:text-xl text-white flex items-center gap-2">
+                <span>${viewTitles[this.view] || 'Showbiz Feed'}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-fame-elevated text-fame-gold border border-fame-border">
+                  ${filtered.length.toLocaleString()} videos
+                </span>
+              </h2>
+              ${this.searchQuery ? `<p class="text-xs text-slate-400 mt-0.5">Showing matches for "<span class="text-fame-gold font-semibold">${this.escapeHtml(this.searchQuery)}</span>"</p>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-slate-400">Page <strong class="text-white">${this.currentPage}</strong> of <strong class="text-white">${totalPages}</strong></span>
+              <button ${this.currentPage <= 1 ? 'disabled' : ''} onclick="app.goToPage(${this.currentPage - 1})" class="px-3 py-1.5 rounded-xl bg-fame-surface border border-fame-border text-slate-200 disabled:opacity-40 hover:border-fame-blue transition">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button ${this.currentPage >= totalPages ? 'disabled' : ''} onclick="app.goToPage(${this.currentPage + 1})" class="px-3 py-1.5 rounded-xl bg-fame-surface border border-fame-border text-slate-200 disabled:opacity-40 hover:border-fame-blue transition">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+
+        if (pageItems.length === 0) {
+          html += `
+            <div class="py-20 text-center bg-fame-surface/50 rounded-3xl border border-fame-border">
+              <i class="fa-solid fa-film text-4xl text-slate-500 mb-3"></i>
+              <h3 class="font-bold text-lg text-white">No showbiz videos found</h3>
+              <p class="text-sm text-slate-400 mt-1 mb-4">Try clearing your search filter or exploring another category.</p>
+              <button onclick="app.clearSearch(); app.selectCategory('All');" class="px-5 py-2.5 rounded-xl bg-fame-gold text-slate-950 font-bold text-sm">Reset Filters</button>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              ${pageItems.map((v) => this.renderVideoCard(v)).join('')}
+            </div>
+          `;
+
+          // Bottom Pagination Bar
+          html += this.renderPaginationControls(this.currentPage, totalPages, 'goToPage');
+        }
+
+        container.innerHTML = html;
+      }
+
+      renderVideoCard(v) {
+        const isSaved = this.watchlist.has(v.id);
+        return `
+          <article class="group bg-fame-surface/80 hover:bg-fame-elevated/90 border border-fame-border hover:border-fame-blue/60 rounded-2xl overflow-hidden flex flex-col transition-all duration-200 shadow-sm hover:shadow-xl">
+            <!-- Thumbnail Artwork -->
+            <div onclick="app.navigate('watch', '${v.id}')" class="relative aspect-video cursor-pointer overflow-hidden" style="background: linear-gradient(135deg, ${v.palette[1]}, #090D16 65%, ${v.palette[0]}44)">
+              <!-- Decorative Cinema Frame & Star Initials -->
+              <div class="absolute inset-0 p-3.5 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-black/65 backdrop-blur-sm text-fame-gold border border-fame-gold/30">
+                    ${v.category}
+                  </span>
+                  ${v.isSponsored ? `
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-fame-gold text-slate-950 shadow">
+                      AD • SPONSORED
+                    </span>
+                  ` : ''}
+                </div>
+
+                <!-- Center Visual Emblem -->
+                <div class="my-auto flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-display font-extrabold text-base text-slate-950 shadow-lg shrink-0 border border-white/30" style="background: linear-gradient(135deg, ${v.palette[0]}, #F8FAFC)">
+                    ${v.featuredStar.split(' ').map(w => w[0]).join('').slice(0, 2)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90 truncate">${v.featuredStar}</p>
+                    <p class="text-xs text-slate-200/90 font-medium line-clamp-1">${v.isSponsored ? v.brand.name : '4K Ultra HD Showbiz Footage'}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-mono text-slate-300/80">#${v.numericId}</span>
+                  <span class="px-2 py-0.5 rounded bg-black/85 text-white text-[11px] font-bold font-mono">${v.duration}</span>
+                </div>
+              </div>
+
+              <!-- Hover Play Overlay -->
+              <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-fame-gold text-slate-950 flex items-center justify-center text-lg shadow-xl transform scale-90 group-hover:scale-100 transition">
+                  <i class="fa-solid fa-play ml-0.5"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <button onclick="app.navigate('channelDetail', '${v.channelId}')" class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold text-slate-950 shrink-0 mt-0.5 hover:ring-2 ring-fame-gold transition" style="background: ${v.channelColor}">
+                  ${v.channelInitials}
+                </button>
+                <div class="min-w-0 flex-1">
+                  <h3 onclick="app.navigate('watch', '${v.id}')" class="font-semibold text-sm text-white group-hover:text-fame-gold line-clamp-2 cursor-pointer leading-snug transition">
+                    ${this.escapeHtml(v.title)}
+                  </h3>
+                  <button onclick="app.navigate('channelDetail', '${v.channelId}')" class="mt-1 flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition truncate max-w-full">
+                    <span class="truncate">${this.escapeHtml(v.channelName)}</span>
+                    ${v.channelVerified ? '<i class="fa-solid fa-circle-check text-fame-blue text-[11px] shrink-0"></i>' : ''}
+                  </button>
+                  <div class="mt-0.5 text-[11px] text-slate-400 flex items-center gap-1.5">
+                    <span>${v.viewsText}</span>
+                    <span>•</span>
+                    <span>${v.uploadedAt}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Action Footer -->
+              <div class="pt-2 border-t border-fame-border/60 flex items-center justify-between text-xs">
+                <span class="text-[11px] text-slate-400 truncate max-w-[65%]">
+                  <i class="fa-solid fa-star text-fame-gold/80 mr-1"></i>${v.featuredStar}
+                </span>
+                <button onclick="app.toggleWatchlist('${v.id}')" class="px-2.5 py-1 rounded-lg ${isSaved ? 'bg-fame-blue/20 text-fame-blue font-bold' : 'bg-fame-bg text-slate-400 hover:text-white'} transition">
+                  <i class="fa-${isSaved ? 'solid' : 'regular'} fa-bookmark mr-1"></i>${isSaved ? 'Saved' : 'Save'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      renderWatchView(container) {
+        const v = this.db.videoMap.get(this.activeVideoId) || this.db.videos[0];
+        const ch = this.db.channelMap.get(v.channelId);
+        const isSub = this.subscribedChannels.has(ch.id);
+        const isLiked = this.likedVideos.has(v.id);
+        const isSaved = this.watchlist.has(v.id);
+
+        // Related videos from same star, channel, or category
+        const related = this.db.videos
+          .filter((item) => item.id !== v.id && (item.featuredStar === v.featuredStar || item.category === v.category))
+          .slice(0, 14);
+
+        const comments = this.commentsMap.get(v.id) || [
+          { author: 'CinemaBuff_99', time: '18 mins ago', text: `${v.featuredStar} never misses! The 4K quality and coverage on ${v.channelName} is unmatched.` },
+          { author: 'AaravShowbiz', time: '1 hour ago', text: `Been waiting for this ${v.category} drop all week. Fame Universe is fire!` }
+        ];
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 ${this.theaterMode ? '' : 'xl:grid-cols-12'} gap-6">
+            <!-- Primary Player & Metadata Column -->
+            <div class="${this.theaterMode ? 'col-span-1' : 'xl:col-span-8'} space-y-4">
+              
+              <!-- CINEMATIC CANVAS VIDEO PLAYER -->
+              <div class="relative rounded-3xl overflow-hidden bg-black border border-fame-border shadow-2xl">
+                <div class="relative aspect-video w-full">
+                  <canvas id="fameVideoCanvas" width="960" height="540" class="w-full h-full block"></canvas>
+
+                  <!-- Pre-Roll Luxury Brand Ad Overlay -->
+                  <div id="preRollAdOverlay" class="hidden absolute inset-0 pointer-events-none flex flex-col justify-between p-4 sm:p-6">
+                    <div class="flex items-center justify-between">
+                      <span class="px-3 py-1 rounded-full bg-black/75 border border-fame-gold/50 text-fame-gold text-xs font-extrabold">
+                        SPONSORED BRAND PROMO • ${v.brand.name}
+                      </span>
+                      <span id="adCountdownText" class="px-3 py-1 rounded-full bg-black/75 text-white text-xs font-mono">
+                        Ad ends in 5s
+                      </span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pointer-events-auto">
+                      <button onclick="app.showToast('Opening ${v.brand.name} Official Campaign Store...')" class="px-4 py-2 rounded-xl bg-fame-blue hover:bg-blue-500 text-white text-xs font-bold shadow-lg flex items-center gap-2 transition">
+                        <span>${v.brand.cta}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                      </button>
+
+                      <button onclick="app.player.skipAd()" class="px-4 py-2 rounded-xl bg-black/85 hover:bg-fame-gold text-white hover:text-slate-950 border border-white/25 text-xs font-extrabold flex items-center gap-2 transition">
+                        <span>Skip Ad</span>
+                        <i class="fa-solid fa-forward-step"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Player Scrubber & Controls Bar -->
+                <div class="bg-fame-surface/95 border-t border-fame-border px-4 py-3 space-y-2.5">
+                  <!-- Timeline Bar -->
+                  <div onclick="app.handleTimelineClick(event)" class="w-full h-2 bg-fame-bg rounded-full overflow-hidden cursor-pointer group">
+                    <div id="playerProgressFill" class="h-full bg-fame-blue transition-all duration-100" style="width: 0%"></div>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <button onclick="app.player.togglePlay()" class="w-9 h-9 rounded-xl bg-fame-gold text-slate-950 flex items-center justify-center font-bold hover:brightness-110 transition">
+                        <i id="playerPlayIcon" class="fa-solid fa-pause"></i>
+                      </button>
+                      <button onclick="app.player.toggleMute()" class="w-9 h-9 rounded-xl bg-fame-bg border border-fame-border flex items-center justify-center hover:border-fame-blue transition" title="Toggle Audio">
+                        <i id="playerMuteIcon" class="fa-solid fa-volume-xmark text-rose-400"></i>
+                      </button>
+                      <span id="playerTimeLabel" class="text-xs font-mono text-slate-300">0:00 / ${v.duration}</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <button id="playerCcBtn" onclick="app.player.toggleCaptions()" class="px-2 py-1 rounded bg-fame-gold text-black text-xs font-extrabold" title="Subtitles">CC</button>
+                      <button id="playerSpeedBtn" onclick="app.player.cycleSpeed()" class="px-2.5 py-1 rounded-lg bg-fame-bg border border-fame-border text-xs font-bold text-slate-200 hover:border-fame-gold transition">1x</button>
+                      <button onclick="app.toggleTheaterMode()" class="hidden xl:flex px-2.5 py-1 rounded-lg bg-fame-bg border border-fame-border text-xs font-semibold text-slate-300 hover:text-white transition" title="Theater Mode">
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Video Title & Action Bar -->
+              <div class="bg-fame-surface border border-fame-border rounded-3xl p-5 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-fame-gold/15 text-fame-gold text-xs font-bold">${v.category}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-fame-blue/15 text-fame-blue text-xs font-bold">Star: ${v.featuredStar}</span>
+                  ${v.isSponsored ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">Sponsored by ${v.brand.name}</span>` : ''}
+                </div>
+
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl text-white leading-snug">${this.escapeHtml(v.title)}</h1>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-fame-border">
+                  <!-- Channel Info & Subscribe -->
+                  <div class="flex items-center gap-3">
+                    <button onclick="app.navigate('channelDetail', '${ch.id}')" class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-base text-slate-950 shrink-0" style="background: linear-gradient(135deg, ${ch.primaryColor}, ${ch.secondaryColor})">
+                      ${ch.initials}
+                    </button>
+                    <div>
+                      <button onclick="app.navigate('channelDetail', '${ch.id}')" class="font-bold text-base text-white hover:text-fame-gold flex items-center gap-1.5 transition">
+                        <span>${this.escapeHtml(ch.name)}</span>
+                        ${ch.verified ? '<i class="fa-solid fa-circle-check text-fame-blue text-xs"></i>' : ''}
+                      </button>
+                      <p class="text-xs text-slate-400">${ch.subscribersText} subscribers • ${ch.videoCount} videos</p>
+                    </div>
+                    <button onclick="app.toggleSubscribe('${ch.id}')" class="ml-2 px-4 py-2 rounded-xl text-xs font-extrabold transition ${
+                      isSub
+                        ? 'bg-fame-elevated text-slate-200 border border-fame-border'
+                        : 'bg-fame-gold hover:bg-amber-400 text-slate-950 shadow'
+                    }">
+                      ${isSub ? '<i class="fa-solid fa-bell mr-1 text-fame-gold"></i> Subscribed' : 'Subscribe'}
+                    </button>
+                  </div>
+
+                  <!-- Like, Save, Share Pills -->
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="app.toggleLike('${v.id}')" class="px-4 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${
+                      isLiked ? 'bg-fame-blue text-white border-fame-blue' : 'bg-fame-bg border-fame-border text-slate-200 hover:border-fame-blue'
+                    }">
+                      <i class="fa-solid fa-thumbs-up"></i>
+                      <span>${(v.likesNum + (isLiked ? 1 : 0)).toLocaleString()}</span>
+                    </button>
+
+                    <button onclick="app.toggleWatchlist('${v.id}')" class="px-4 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition ${
+                      isSaved ? 'bg-fame-gold/20 text-fame-gold border-fame-gold/50' : 'bg-fame-bg border-fame-border text-slate-200 hover:border-fame-gold'
+                    }">
+                      <i class="fa-${isSaved ? 'solid' : 'regular'} fa-bookmark"></i>
+                      <span>${isSaved ? 'Saved' : 'Watchlist'}</span>
+                    </button>
+
+                    <button onclick="app.copyShareLink('${v.id}')" class="px-4 py-2 rounded-xl bg-fame-bg border border-fame-border hover:border-white text-xs font-bold text-slate-200 flex items-center gap-2 transition">
+                      <i class="fa-solid fa-share"></i>
+                      <span>Share</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Description & Brand Promotion Banner -->
+                <div class="p-4 rounded-2xl bg-fame-bg border border-fame-border space-y-2 text-xs text-slate-300">
+                  <div class="font-bold text-white">${v.viewsText} • Uploaded ${v.uploadedAt} • #FameUniverse #${v.featuredStar.replace(/\s+/g, '')}</div>
+                  <p class="leading-relaxed">
+                    Official coverage from <strong>${this.escapeHtml(ch.name)}</strong> featuring <strong>${v.featuredStar}</strong>. Stream all 5,000 showbiz updates, celebrity podcasts, red carpet arrivals, and exclusive brand campaigns on Fame.
+                  </p>
+                  <div class="mt-3 p-3 rounded-xl bg-gradient-to-r from-amber-500/10 to-blue-500/10 border border-fame-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-extrabold uppercase text-fame-gold">Featured Brand Spotlight</span>
+                      <p class="font-bold text-white text-xs">${v.brand.name} — ${v.brand.tagline}</p>
+                    </div>
+                    <button onclick="app.showToast('Brand Promo Link Activated: ${v.brand.name}')" class="px-3 py-1.5 rounded-lg bg-fame-gold text-slate-950 font-extrabold text-[11px] shrink-0">
+                      ${v.brand.cta}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Comments Section -->
+              <div class="bg-fame-surface border border-fame-border rounded-3xl p-5 space-y-4">
+                <h3 class="font-display font-bold text-base text-white">${comments.length} Fan Comments</h3>
+                <form onsubmit="app.postComment(event, '${v.id}')" class="flex gap-3">
+                  <input id="newCommentInput" type="text" required placeholder="Add a public comment about ${v.featuredStar}..." class="flex-1 px-4 py-2.5 rounded-xl bg-fame-bg border border-fame-border text-xs text-white focus:border-fame-gold focus:outline-none" />
+                  <button type="submit" class="px-4 py-2.5 rounded-xl bg-fame-blue hover:bg-blue-500 text-white text-xs font-bold transition">Post</button>
+                </form>
+
+                <div class="space-y-3 pt-2">
+                  ${comments.map((c) => `
+                    <div class="flex items-start gap-3 p-3 rounded-2xl bg-fame-bg/60 border border-fame-border/50">
+                      <div class="w-8 h-8 rounded-full bg-fame-elevated text-fame-gold flex items-center justify-center text-xs font-bold shrink-0">
+                        ${c.author[0].toUpperCase()}
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-xs font-bold text-white">@${this.escapeHtml(c.author)}</span>
+                          <span class="text-[11px] text-slate-400">${c.time}</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">${this.escapeHtml(c.text)}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Up Next Showbiz Queue -->
+            <div class="${this.theaterMode ? 'col-span-1' : 'xl:col-span-4'} space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-300">Up Next in Stars Universe</h3>
+                <button onclick="app.navigate('home')" class="text-xs text-fame-gold hover:underline">Back to 5,000 Feed</button>
+              </div>
+              <div class="space-y-3">
+                ${related.map((rv) => `
+                  <div onclick="app.navigate('watch', '${rv.id}')" class="flex gap-3 p-2 rounded-2xl bg-fame-surface/70 hover:bg-fame-elevated border border-fame-border hover:border-fame-blue/50 cursor-pointer transition group">
+                    <div class="w-36 aspect-video rounded-xl shrink-0 p-2 flex flex-col justify-between relative overflow-hidden" style="background: linear-gradient(135deg, ${rv.palette[1]}, #090D16, ${rv.palette[0]}55)">
+                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-black/70 text-fame-gold self-start">${rv.category}</span>
+                      <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-black/85 text-white self-end">${rv.duration}</span>
+                    </div>
+                    <div class="min-w-0 flex-1 flex flex-col justify-between py-0.5">
+                      <h4 class="text-xs font-bold text-white group-hover:text-fame-gold line-clamp-2 leading-snug">${this.escapeHtml(rv.title)}</h4>
+                      <div>
+                        <p class="text-[11px] text-slate-400 truncate">${this.escapeHtml(rv.channelName)}</p>
+                        <p class="text-[10px] text-slate-500">${rv.viewsText} • ${rv.uploadedAt}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Mount HTML5 Canvas Player after DOM insertion
+        const canvasEl = document.getElementById('fameVideoCanvas');
+        if (canvasEl) {
+          this.player.mount(canvasEl, v);
+        }
+      }
+
+      renderChannelsDirectory(container) {
+        let list = this.db.channels;
+
+        if (this.channelFilter === 'featured') {
+          list = list.filter((c) => c.featured);
+        } else if (this.channelFilter === 'subscribed') {
+          list = list.filter((c) => this.subscribedChannels.has(c.id));
+        }
+
+        if (this.searchQuery) {
+          const q = this.searchQuery;
+          list = list.filter((c) =>
+            c.name.toLowerCase().includes(q) ||
+            c.tagline.toLowerCase().includes(q) ||
+            c.categoryFocus.toLowerCase().includes(q)
+          );
+        }
+
+        const totalPages = Math.max(1, Math.ceil(list.length / this.channelsPerPage));
+        if (this.channelPage > totalPages) this.channelPage = totalPages;
+        const start = (this.channelPage - 1) * this.channelsPerPage;
+        const pageChannels = list.slice(start, start + this.channelsPerPage);
+
+        container.innerHTML = `
+          <div class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-fame-surface border border-fame-border rounded-3xl p-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-fame-gold">Verified Creator & Celebrity Roster</span>
+                <h1 class="font-display font-extrabold text-2xl text-white mt-0.5">1,000 Showbiz & Entertainment Channels</h1>
+                <p class="text-xs text-slate-400 mt-1">Showing ${list.length.toLocaleString()} channels • Click any star or network to inspect their catalog</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="app.setChannelFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${this.channelFilter === 'all' ? 'bg-fame-gold text-slate-950 border-fame-gold' : 'bg-fame-bg text-slate-300 border-fame-border'}">
+                  All 1,000
+                </button>
+                <button onclick="app.setChannelFilter('featured')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${this.channelFilter === 'featured' ? 'bg-fame-gold text-slate-950 border-fame-gold' : 'bg-fame-bg text-slate-300 border-fame-border'}">
+                  Iconic Stars & Networks
+                </button>
+                <button onclick="app.setChannelFilter('subscribed')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${this.channelFilter === 'subscribed' ? 'bg-fame-blue text-white border-fame-blue' : 'bg-fame-bg text-slate-300 border-fame-border'}">
+                  Subscribed (${this.subscribedChannels.size})
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+              ${pageChannels.map((ch) => {
+                const isSub = this.subscribedChannels.has(ch.id);
+                return `
+                  <div class="bg-fame-surface hover:bg-fame-elevated border border-fame-border hover:border-fame-gold/50 rounded-2xl p-4 flex flex-col items-center text-center transition">
+                    <button onclick="app.navigate('channelDetail', '${ch.id}')" class="w-16 h-16 rounded-2xl flex items-center justify-center font-display font-extrabold text-xl text-slate-950 shadow-lg mb-3 hover:scale-105 transition" style="background: linear-gradient(135deg, ${ch.primaryColor}, ${ch.secondaryColor})">
+                      ${ch.initials}
+                    </button>
+                    <button onclick="app.navigate('channelDetail', '${ch.id}')" class="font-bold text-sm text-white hover:text-fame-gold flex items-center justify-center gap-1 max-w-full">
+                      <span class="truncate">${this.escapeHtml(ch.name)}</span>
+                      ${ch.verified ? '<i class="fa-solid fa-circle-check text-fame-blue text-xs shrink-0"></i>' : ''}
+                    </button>
+                    <span class="text-[11px] text-slate-400 mt-0.5">${ch.handle}</span>
+                    <p class="text-[11px] text-slate-300 line-clamp-1 mt-1.5">${this.escapeHtml(ch.tagline)}</p>
+                    <div class="mt-2.5 flex items-center gap-2 text-[11px] font-semibold text-slate-400">
+                      <span class="text-fame-gold">${ch.subscribersText} subs</span>
+                      <span>•</span>
+                      <span>${ch.videoCount} videos</span>
+                    </div>
+                    <div class="mt-3.5 w-full flex gap-2">
+                      <button onclick="app.toggleSubscribe('${ch.id}')" class="flex-1 py-2 rounded-xl text-xs font-extrabold transition ${
+                        isSub ? 'bg-fame-bg text-slate-300 border border-fame-border' : 'bg-fame-blue hover:bg-blue-500 text-white'
+                      }">
+                        ${isSub ? 'Subscribed' : 'Subscribe'}
+                      </button>
+                      <button onclick="app.navigate('channelDetail', '${ch.id}')" class="px-3 py-2 rounded-xl bg-fame-bg hover:bg-fame-gold hover:text-slate-950 border border-fame-border text-xs font-bold transition" title="View Channel">
+                        <i class="fa-solid fa-arrow-right"></i>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${this.renderPaginationControls(this.channelPage, totalPages, 'goToChannelPage')}
+          </div>
+        `;
+      }
+
+      renderChannelDetail(container) {
+        const ch = this.db.channelMap.get(this.activeChannelId) || this.db.channels[0];
+        const isSub = this.subscribedChannels.has(ch.id);
+        const channelVideos = this.db.videos.filter(
+          (v) => v.channelId === ch.id || v.featuredStar.toLowerCase() === ch.name.toLowerCase()
+        );
+
+        container.innerHTML = `
+          <div class="space-y-6">
+            <!-- Channel Banner -->
+            <div class="rounded-3xl overflow-hidden border border-fame-border bg-fame-surface">
+              <div class="h-32 sm:h-44 w-full relative" style="background: linear-gradient(120deg, ${ch.primaryColor}55, #0A0D14 55%, ${ch.secondaryColor}66)">
+                <button onclick="app.navigate('channels')" class="absolute top-4 left-4 px-3.5 py-1.5 rounded-xl bg-black/60 hover:bg-black text-white text-xs font-bold backdrop-blur-sm flex items-center gap-2 transition">
+                  <i class="fa-solid fa-arrow-left"></i> All 1,000 Channels
+                </button>
+              </div>
+              <div class="px-6 pb-6 -mt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 relative">
+                <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+                  <div class="w-24 h-24 rounded-3xl flex items-center justify-center font-display font-extrabold text-3xl text-slate-950 border-4 border-fame-surface shadow-xl" style="background: linear-gradient(135deg, ${ch.primaryColor}, ${ch.secondaryColor})">
+                    ${ch.initials}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h1 class="font-display font-extrabold text-2xl sm:text-3xl text-white">${this.escapeHtml(ch.name)}</h1>
+                      ${ch.verified ? '<i class="fa-solid fa-circle-check text-fame-blue text-lg"></i>' : ''}
+                    </div>
+                    <p class="text-xs text-slate-400 mt-0.5">${ch.handle} • <strong class="text-fame-gold">${ch.subscribersText} subscribers</strong> • ${channelVideos.length} videos</p>
+                    <p class="text-xs text-slate-300 mt-1">${this.escapeHtml(ch.tagline)}</p>
+                  </div>
+                </div>
+
+                <button onclick="app.toggleSubscribe('${ch.id}')" class="px-6 py-2.5 rounded-xl text-sm font-extrabold transition self-start sm:self-auto ${
+                  isSub ? 'bg-fame-elevated text-white border border-fame-border' : 'bg-fame-gold hover:bg-amber-400 text-slate-950 shadow-lg'
+                }">
+                  ${isSub ? '<i class="fa-solid fa-bell text-fame-gold mr-1.5"></i> Subscribed' : 'Subscribe'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Channel Videos Grid -->
+            <div>
+              <h2 class="font-display font-bold text-lg text-white mb-4">Uploaded Videos & Featured Appearances (${channelVideos.length})</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                ${channelVideos.slice(0, 48).map((v) => this.renderVideoCard(v)).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      renderPaginationControls(current, total, fnName) {
+        if (total <= 1) return '';
+        const pages = [];
+        const start = Math.max(1, current - 2);
+        const end = Math.min(total, current + 2);
+        for (let p = start; p <= end; p++) pages.push(p);
+
+        return `
+          <div class="mt-8 pt-6 border-t border-fame-border flex flex-wrap items-center justify-center gap-2">
+            <button ${current <= 1 ? 'disabled' : ''} onclick="app.${fnName}(1)" class="px-3 py-2 rounded-xl bg-fame-surface border border-fame-border text-xs font-bold text-slate-300 disabled:opacity-40 hover:border-fame-blue">First</button>
+            <button ${current <= 1 ? 'disabled' : ''} onclick="app.${fnName}(${current - 1})" class="px-3 py-2 rounded-xl bg-fame-surface border border-fame-border text-xs font-bold text-slate-300 disabled:opacity-40 hover:border-fame-blue">Prev</button>
+            ${pages.map((p) => `
+              <button onclick="app.${fnName}(${p})" class="w-9 h-9 rounded-xl text-xs font-extrabold transition ${
+                p === current ? 'bg-fame-gold text-slate-950' : 'bg-fame-surface border border-fame-border text-slate-300 hover:border-fame-gold'
+              }">${p}</button>
+            `).join('')}
+            <button ${current >= total ? 'disabled' : ''} onclick="app.${fnName}(${current + 1})" class="px-3 py-2 rounded-xl bg-fame-surface border border-fame-border text-xs font-bold text-slate-300 disabled:opacity-40 hover:border-fame-blue">Next</button>
+            <button ${current >= total ? 'disabled' : ''} onclick="app.${fnName}(${total})" class="px-3 py-2 rounded-xl bg-fame-surface border border-fame-border text-xs font-bold text-slate-300 disabled:opacity-40 hover:border-fame-blue">Last (${total})</button>
+          </div>
+        `;
+      }
+
+      goToPage(p) {
+        this.currentPage = p;
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      goToChannelPage(p) {
+        this.channelPage = p;
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      setChannelFilter(f) {
+        this.channelFilter = f;
+        this.channelPage = 1;
+        this.render();
+      }
+
+      toggleSubscribe(chId) {
+        const ch = this.db.channelMap.get(chId);
+        if (!ch) return;
+        if (this.subscribedChannels.has(chId)) {
+          this.subscribedChannels.delete(chId);
+          this.showToast(`Unsubscribed from ${ch.name}`);
+        } else {
+          this.subscribedChannels.add(chId);
+          this.showToast(`Subscribed to ${ch.name}!`);
+        }
+        this.updateBadges();
+        this.render();
+      }
+
+      toggleWatchlist(vidId) {
+        if (this.watchlist.has(vidId)) {
+          this.watchlist.delete(vidId);
+          this.showToast('Removed from Saved Watchlist');
+        } else {
+          this.watchlist.add(vidId);
+          this.showToast('Saved to Watchlist');
+        }
+        this.updateBadges();
+        if (this.view !== 'watch') {
+          this.render();
+        } else {
+          this.renderWatchView(document.getElementById('mainContent'));
+        }
+      }
+
+      toggleLike(vidId) {
+        if (this.likedVideos.has(vidId)) {
+          this.likedVideos.delete(vidId);
+        } else {
+          this.likedVideos.add(vidId);
+          this.showToast('Added to Liked Showbiz Videos');
+        }
+        this.renderWatchView(document.getElementById('mainContent'));
+      }
+
+      toggleTheaterMode() {
+        this.theaterMode = !this.theaterMode;
+        this.renderWatchView(document.getElementById('mainContent'));
+      }
+
+      handleTimelineClick(e) {
+        const rect = e.currentTarget.getBoundingClientRect();
+        const pct = (e.clientX - rect.left) / rect.width;
+        this.player.seek(pct);
+      }
+
+      postComment(e, vidId) {
+        e.preventDefault();
+        const input = document.getElementById('newCommentInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const existing = this.commentsMap.get(vidId) || [
+          { author: 'CinemaBuff_99', time: '18 mins ago', text: 'The 4K coverage on Fame Universe is unmatched!' }
+        ];
+        existing.unshift({ author: 'You_FameVIP', time: 'Just now', text });
+        this.commentsMap.set(vidId, existing);
+        this.showToast('Comment published!');
+        this.renderWatchView(document.getElementById('mainContent'));
+      }
+
+      copyShareLink(vidId) {
+        const url = `${window.location.origin}${window.location.pathname}#${vidId}`;
+        const tmp = document.createElement('input');
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          document.execCommand('copy');
+          this.showToast('Share link copied to clipboard!');
+        } catch (err) {
+          this.showToast('Ready to share: ' + vidId);
+        }
+        document.body.removeChild(tmp);
+      }
+
+      openUploadModal() {
+        document.getElementById('uploadModal').classList.remove('hidden');
+      }
+
+      closeUploadModal() {
+        document.getElementById('uploadModal').classList.add('hidden');
+      }
+
+      handleUploadSubmit(e) {
+        e.preventDefault();
+        const title = document.getElementById('upTitle').value.trim();
+        const channelId = document.getElementById('upChannel').value;
+        const category = document.getElementById('upCategory').value;
+        const star = document.getElementById('upStar').value.trim() || 'Fame Universe All-Stars';
+        const duration = document.getElementById('upDuration').value.trim() || '12:00';
+        const isSponsored = document.getElementById('upSponsored').checked;
+
+        const ch = this.db.channelMap.get(channelId) || this.db.channels[0];
+        const newNum = this.db.videos.length + 1;
+        const parts = duration.split(':');
+        const durSec = (parseInt(parts[0] || '10', 10) * 60) + parseInt(parts[1] || '0', 10);
+
+        const newVideo = {
+          id: `vid_${newNum}`,
+          numericId: newNum,
+          title,
+          channelId: ch.id,
+          channelName: ch.name,
+          channelVerified: true,
+          channelInitials: ch.initials,
+          channelColor: ch.primaryColor,
+          category,
+          featuredStar: star,
+          brand: LUXURY_BRANDS[0],
+          isSponsored,
+          isTrending: true,
+          duration,
+          durationSeconds: durSec || 600,
+          viewsNum: 1420,
+          viewsText: '1.4K views',
+          likesNum: 320,
+          uploadedAt: 'Just now',
+          palette: ['#F5C518', '#1E3A8A'],
+          seed: Date.now()
+        };
+
+        ch.videoCount++;
+        this.db.videos.unshift(newVideo);
+        this.db.videoMap.set(newVideo.id, newVideo);
+
+        document.getElementById('uploadForm').reset();
+        this.closeUploadModal();
+        this.showToast(`Published "${title}" to Fame!`);
+        this.navigate('watch', newVideo.id);
+      }
+
+      updateBadges() {
+        document.getElementById('watchlistBadge').textContent = this.watchlist.size;
+        document.getElementById('subCountPill').textContent = this.subscribedChannels.size;
+      }
+
+      showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'px-4 py-3 rounded-2xl bg-fame-elevated border border-fame-gold/50 text-white text-xs font-bold shadow-2xl flex items-center gap-2.5 transition-all';
+        toast.innerHTML = `<i class="fa-solid fa-star text-fame-gold"></i><span>${this.escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+    }
+
+    // Initialize Fame on window load
+    let app;
+    window.addEventListener('DOMContentLoaded', () => {
+      app = new FameApp();
+    });
+  </script>
+</body>
+</html>
